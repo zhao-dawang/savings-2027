@@ -1,0 +1,23 @@
+{
+  "name": "2027 治愈存钱手账",
+  "short_name": "2027存钱罐",
+  "description": "动态玻璃罐 · 幸运存钱转盘 · 忍住没买 · 52周涂色存钱墙",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F6F1E8",
+  "theme_color": "#4B6E58",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
