@@ -1275,14 +1275,14 @@
               <path d="M 41 197 L 41 203" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" opacity="0.65"/>
               <path d="M 46 212 Q 95 218 144 212" fill="none" stroke="rgba(36,32,28,0.12)" stroke-width="3" stroke-linecap="round"/>
               <!-- Precision right-side graduation ruler -->
-              <g class="jar-ruler" style="stroke:var(--jar-tick);fill:var(--jar-tick)" stroke-width="1.2" opacity="0.88" font-size="8.5" font-weight="700" font-family="Georgia,serif">
-                <line x1="148" y1="74" x2="159" y2="74"/><text x="145" y="77" text-anchor="end">100%</text>
-                <line x1="150" y1="111" x2="159" y2="111"/><text x="147" y="114" text-anchor="end">75%</text>
-                <line x1="150" y1="148" x2="159" y2="148"/><text x="147" y="151" text-anchor="end">50%</text>
-                <line x1="150" y1="185" x2="159" y2="185"/><text x="147" y="188" text-anchor="end">25%</text>
+              <g class="jar-ruler" style="stroke:var(--jar-tick);fill:var(--jar-tick)" stroke-width="1.2" opacity="0.88" font-size="8" font-weight="700" font-family="Georgia,serif">
+                <line x1="152" y1="74" x2="161" y2="74"/><text x="150" y="77" text-anchor="end">100%</text>
+                <line x1="153" y1="111" x2="161" y2="111"/><text x="151" y="114" text-anchor="end">75%</text>
+                <line x1="153" y1="148" x2="161" y2="148"/><text x="151" y="151" text-anchor="end">50%</text>
+                <line x1="153" y1="185" x2="161" y2="185"/><text x="151" y="188" text-anchor="end">25%</text>
               </g>
               <!-- Percentage overlay badge -->
-              <rect id="jarPctRect" x="57" y="124" width="76" height="30" rx="15" style="fill:var(--jar-badge-bg);stroke:var(--jar-badge-border)" stroke-width="1.5"/>
+              <rect id="jarPctRect" x="61" y="124" width="68" height="30" rx="15" style="fill:var(--jar-badge-bg);stroke:var(--jar-badge-border)" stroke-width="1.5"/>
               <text id="jarPctText" x="95" y="144" text-anchor="middle" font-size="14" font-weight="800" style="fill:var(--jar-badge-text)">0%</text>
             </svg>
           </div>
@@ -2357,7 +2357,7 @@
       const newId = nextLogId();
       state.logs.push({
         id: newId,
-        date: todayStr(),
+        date: extra.date || todayStr(),
         wishId: realWishId,
         tag,
         amt: cleanAmt,
@@ -2598,7 +2598,7 @@
         const ty = cy + r * 0.66 * Math.sin(mid);
         const rawDeg = (mid * 180) / Math.PI + 90;
         const screenDeg = (((rawDeg + wheelAngle) % 360) + 360) % 360;
-        const textDeg = (screenDeg > 95 && screenDeg < 265) ? (rawDeg + 180) : rawDeg;
+        const textDeg = (screenDeg >= 90 && screenDeg <= 270) ? (rawDeg + 180) : rawDeg;
         html += `<path d="M ${cx} ${cy} L ${x0.toFixed(1)} ${y0.toFixed(1)} A ${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)} Z" fill="${colors[i % colors.length]}" stroke="${sliceStroke}" stroke-width="1.4"/>`;
         html += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" transform="rotate(${textDeg.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)})" font-size="13.5" font-weight="800" fill="${txtFill}">¥${val}</text>`;
       });
@@ -2884,8 +2884,8 @@
             <span class="pill ${pct === 100 && g.milestones.length ? 'pill-gold' : ''}">${pct}%</span>
           </div>
           <input class="goal-name-inp" value="${escHtml(g.name)}" data-gname="${escHtml(g.id)}" maxlength="36" />
-          <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-soft);">
-            <span>截止：${escHtml(g.deadline)}</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--ink-soft);gap:6px;">
+            <label style="display:inline-flex;align-items:center;gap:4px;">截止：<input type="date" value="${escHtml(g.deadline)}" data-gdate="${escHtml(g.id)}" style="border:none;background:transparent;color:var(--ink-soft);font-size:11.5px;font-family:inherit;outline:none;cursor:pointer;" /></label>
             <span>已完成 ${done} / ${g.milestones.length}</span>
           </div>
           <div class="mini-bar" style="margin-top:0;"><div class="mini-fill" style="width:${pct}%"></div></div>
@@ -2910,6 +2910,12 @@
         inp.onchange = () => {
           const g = state.goals.find(x => x.id === inp.getAttribute('data-gname'));
           if (g) { g.name = inp.value.trim().slice(0, 36) || g.name; save(); }
+        };
+      });
+      grid.querySelectorAll('[data-gdate]').forEach(inp => {
+        inp.onchange = () => {
+          const g = state.goals.find(x => x.id === inp.getAttribute('data-gdate'));
+          if (g && inp.value) { g.deadline = inp.value; save(); }
         };
       });
       grid.querySelectorAll('[data-gms]').forEach(cb => {
@@ -3003,7 +3009,8 @@
           } else {
             h.logs[m].push(day);
             if (h.reward > 0) {
-              addDeposit(h.reward, '习惯联动', `微习惯「${h.name}」${m}月${day}日打卡奖励`, state.activeWishId, { habitKey: hKey, sourceEl: btn });
+              const hDate = `2027-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+              addDeposit(h.reward, '习惯联动', `微习惯「${h.name}」${m}月${day}日打卡奖励`, state.activeWishId, { habitKey: hKey, date: hDate, sourceEl: btn });
             } else {
               save();
               playCoinSound('tick');
@@ -3017,10 +3024,28 @@
       table.querySelectorAll('[data-hdel]').forEach(btn => {
         btn.onclick = () => {
           const hid = btn.getAttribute('data-hdel');
-          state.habits = state.habits.filter(x => x.id !== hid);
-          save();
-          renderHabits();
-          renderMonthlyReview();
+          const targetH = state.habits.find(x => x.id === hid);
+          if (!targetH) return;
+          const totalChecks = Object.values(targetH.logs || {}).reduce((s, arr) => s + (Array.isArray(arr) ? arr.length : 0), 0);
+          const doDel = () => {
+            state.habits = state.habits.filter(x => x.id !== hid);
+            save();
+            renderHabits();
+            renderMonthlyReview();
+            showToast(`已删除微习惯「${targetH.name}」（已入罐的存款不受影响）`);
+          };
+          if (totalChecks > 0) {
+            openConfirmModal(
+              `删除微习惯「${targetH.name}」？`,
+              `该习惯已有 ${totalChecks} 次打卡记录。删除后历史已存入罐子的钱会安全保留，仅移除本行打卡记录。`,
+              [
+                { label: '确认删除该习惯', cls: 'btn-warm', onClick: doDel },
+                { label: '取消', cls: '' }
+              ]
+            );
+          } else {
+            doDel();
+          }
         };
       });
     }
@@ -3317,6 +3342,8 @@
         ledgerRows.push({ h: 20, c: [{ v: todayStr(), s: 4 }, { v: 1, s: 4 }, { v: state.wishes[0].name, s: 0 }, { v: '工资存钱', s: 4 }, { v: 0, s: 5 }, { v: '可在此表继续新增行，总览公式自动重算', s: 0 }] });
       }
 
+      const activeWishes = state.wishes.slice(0, 3);
+      const wishEndRow = 9 + activeWishes.length;
       // Sheet 1: 年度总览看板 (All totals computed via LIVE Excel formulas!)
       const ovRows = [
         { h: 30, c: [{ v: `${state.title || '2027 治愈存钱罐'} · 自动联动年度总览看板`, s: 1 }, '', '', '', ''] },
@@ -3325,11 +3352,11 @@
         { h: 22, c: [{ v: '2027 全罐累计已存', s: 7 }, { v: `SUM('存钱明细流水'!E3:E${logEndFormulaRow})`, f: true, s: 8 }, { v: '自动汇总全部流水（含已封存满罐）', s: 0 }, '', ''] },
         { h: 22, c: [{ v: '忍住没买累计省下', s: 0 }, { v: `SUMIF('存钱明细流水'!D3:D${logEndFormulaRow},"忍住没买",'存钱明细流水'!E3:E${logEndFormulaRow})`, f: true, s: 10 }, { v: '自动汇总所有“忍住没买”省钱记录', s: 0 }, '', ''] },
         { h: 22, c: [{ v: '习惯打卡联动存入', s: 0 }, { v: `SUMIF('存钱明细流水'!D3:D${logEndFormulaRow},"习惯联动",'存钱明细流水'!E3:E${logEndFormulaRow})`, f: true, s: 5 }, { v: '自动汇总微习惯打卡触发的存款', s: 0 }, '', ''] },
-        { h: 22, c: [{ v: '当前在攒心愿总目标', s: 0 }, { v: 'SUM(C10:C12)', f: true, s: 5 }, { v: '下方 3 只在攒心愿目标之和', s: 0 }, '', ''] },
+        { h: 22, c: [{ v: '当前在攒心愿总目标', s: 0 }, { v: `SUM(C10:C${wishEndRow})`, f: true, s: 5 }, { v: `下方 ${activeWishes.length} 只在攒心愿目标之和`, s: 0 }, '', ''] },
         { h: 22, c: [{ v: '总体达成率', s: 7 }, { v: 'IF(B7>0,B4/B7,0)', f: true, s: 9 }, { v: '超过 100% 即进入超额自由期', s: 0 }, '', ''] },
         { h: 22, c: [{ v: '心愿罐名称', s: 3 }, { v: '已存金额 (自动公式)', s: 3 }, { v: '目标金额', s: 3 }, { v: '达成进度', s: 3 }, { v: '状态', s: 3 }] }
       ];
-      state.wishes.slice(0, 3).forEach((w, idx) => {
+      activeWishes.forEach((w, idx) => {
         const r = 10 + idx;
         ovRows.push({
           h: 21,
@@ -4079,11 +4106,22 @@
           return state.logs.some(l => l.wallKey === `52_15k:r1:${i}` || l.wallKey === `52_15k:${i}`);
         });
       }
+      // Also strip untouched demo habit ticks & untouched demo January review while keeping any user edits
+      const demoHabitTicks = { h1: [1, 2, 4, 6, 8], h2: [1, 3, 5, 7], h3: [2, 3, 6], h4: [1, 2, 3, 5, 7, 8] };
+      (state.habits || []).forEach(h => {
+        if (demoHabitTicks[h.id] && h.logs && Array.isArray(h.logs['1'])) {
+          const ds = new Set(demoHabitTicks[h.id]);
+          h.logs['1'] = h.logs['1'].filter(d => !ds.has(d) || state.logs.some(l => l.habitKey === `${h.id}:1:${d}`));
+        }
+      });
+      if (state.reviews && state.reviews['1'] && String(state.reviews['1'].win || '').startsWith('第一次把存钱、目标和微习惯串在一起')) {
+        delete state.reviews['1'];
+      }
       state.isDemo = false;
       state.hideDemo = true;
       save();
       renderAll();
-      showToast('已移除 10 条示例数据，你的真实记录完整保留 ✨', null, 3800);
+      showToast('已移除全部示例数据，你的真实记录完整保留 ✨', null, 3800);
     }
     document.getElementById('btnClearDemo').onclick = () => {
       const demoIds = new Set([101, 102, 103, 104, 105, 106, 107, 108, 109, 110]);
