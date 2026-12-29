@@ -930,14 +930,123 @@
       text-align: center; font-size: 12px; color: var(--ink-faint); margin-top: 28px;
     }
 
+    /* === V3.0 Unified Life Order Modules: Goals, Habit-Savings Link, Auto Monthly Review === */
+    .goals-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+    }
+    .goal-card {
+      border: 1px solid var(--border); background: var(--bg);
+      border-radius: 16px; padding: 15px; display: flex; flex-direction: column; gap: 9px;
+      min-width: 0;
+    }
+    .goal-name-inp {
+      font-family: var(--serif); font-size: 16px; font-weight: 700; color: var(--ink);
+      background: transparent; border: 1px dashed transparent; border-radius: 8px;
+      padding: 3px 6px; margin: 0 -6px; outline: none; width: calc(100% + 12px);
+    }
+    .goal-name-inp:hover, .goal-name-inp:focus { border-color: var(--border); background: var(--paper); }
+    .ms-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
+    .ms-item {
+      display: flex; align-items: flex-start; gap: 7px; font-size: 12.5px; color: var(--ink);
+      background: var(--paper); border: 1px solid var(--border); border-radius: 10px; padding: 6px 8px;
+    }
+    .ms-item.done span { text-decoration: line-through; color: var(--ink-faint); }
+    .ms-item input[type="checkbox"] { margin-top: 3px; accent-color: var(--sage); cursor: pointer; flex-shrink: 0; }
+    .ms-item span { flex: 1; word-break: break-word; }
+
+    .habit-add-row {
+      display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+    }
+    .habit-matrix { width: 100%; border-collapse: separate; border-spacing: 3px; font-size: 12px; }
+    .habit-matrix th {
+      font-size: 10.5px; color: var(--ink-soft); font-weight: 700; text-align: center; padding: 4px 2px;
+    }
+    .habit-matrix th.h-col, .habit-matrix td.h-col {
+      text-align: left; white-space: nowrap; padding-right: 10px; min-width: 150px;
+      position: sticky; left: 0; background: var(--paper); z-index: 2;
+    }
+    .h-cell {
+      width: 24px; height: 24px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--bg); color: transparent; font-size: 11px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      transition: all 0.14s ease; padding: 0;
+    }
+    .h-cell:hover { border-color: var(--sage); }
+    .h-cell.on { background: var(--sage); border-color: var(--sage); color: var(--cell-done-text); }
+    .h-reward-tag {
+      display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 6px;
+      border-radius: 999px; background: var(--terra-soft); color: var(--terra); margin-left: 5px;
+    }
+
+    .review-kpis {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px;
+    }
+    .rkpi {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 13px; padding: 12px 14px;
+    }
+    .rkpi-lbl { font-size: 11.5px; color: var(--ink-soft); margin-bottom: 3px; }
+    .rkpi-val { font-family: var(--serif); font-size: 22px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .review-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+    }
+    .field-lbl { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+    .review-grid textarea { width: 100%; resize: vertical; line-height: 1.6; }
+    .stars-row { display: flex; gap: 6px; align-items: center; }
+    .star-pick {
+      width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--ink-faint); font-size: 18px; cursor: pointer;
+      transition: all 0.14s;
+    }
+    .star-pick.on { background: var(--gold-soft); border-color: rgba(200,155,70,0.55); color: #C89228; }
+    body[data-theme="starlight"] .star-pick.on { color: #F7DA88; }
+
+    /* Dedicated A4 Auto-Filled Printable Progress Sheet (styled globally + exact print color preservation) */
+    #printSheet {
+      display: none;
+      font-family: var(--sans);
+      color: #1E1B18;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .ps-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      border-bottom: 2px solid #24201C; padding-bottom: 10px; margin-bottom: 16px;
+    }
+    .ps-title { font-family: var(--serif); font-size: 24px; font-weight: 700; color: #24201C; margin-top: 2px; }
+    .ps-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .ps-kpi { border: 1.2px solid #DDD3C5; border-radius: 11px; padding: 10px 12px; background: #FAF7F1; }
+    .ps-kpi small { font-size: 10.5px; color: #6C645B; display: block; margin-bottom: 3px; }
+    .ps-kpi strong { font-family: var(--serif); font-size: 18px; color: #24201C; font-variant-numeric: tabular-nums; }
+    .ps-sec { margin-bottom: 16px; break-inside: avoid; }
+    .ps-sec-h { font-size: 13.5px; font-weight: 800; color: #3B5D47; margin-bottom: 8px; border-left: 3.5px solid #4B6E58; padding-left: 8px; }
+    .ps-wishes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .ps-box { border: 1.2px solid #E2D9CC; border-radius: 11px; padding: 10px 12px; font-size: 11.5px; background: #FFFDF9; }
+    .ps-bar { height: 7px; background: #EAE2D6; border-radius: 999px; overflow: hidden; margin-top: 7px; }
+    .ps-bar > div { height: 100%; background: #4B6E58; border-radius: 999px; }
+    .ps-dots { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 5px; background: #FAF7F1; border: 1.2px solid #E2D9CC; border-radius: 11px; padding: 10px; }
+    .ps-dots.d100 { grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 4px; }
+    .ps-dot { height: 14px; border-radius: 4px; border: 1px solid #D8CFC2; background: #EFE9DF; }
+    .ps-dot.on { background: #4B6E58; border-color: #4B6E58; }
+    .ps-foot { text-align: center; font-size: 10.5px; color: #8A8177; margin-top: 18px; border-top: 1px dashed #DDD3C5; padding-top: 8px; }
+
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      body { background: #FFFFFF !important; color: #1E1B18 !important; }
+      .app, .modal-bg, .toast, #confettiCanvas, .access-gate { display: none !important; }
+      #printSheet { display: block !important; }
+    }
+
     @media (max-width: 960px) {
       .hero-grid { grid-template-columns: minmax(0, 1fr); }
       .challenge-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
       .challenge-grid.grid-100 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
       .badges-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .goals-grid { grid-template-columns: minmax(0, 1fr); }
+      .review-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 720px) {
       .wish-editor-grid { grid-template-columns: minmax(0, 1fr); }
+      .review-grid { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 560px) {
       .app { padding: 16px 14px 44px; }
@@ -1247,9 +1356,11 @@
 
     <!-- LOWER TABS -->
     <nav class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="wall">① 52 周 / 100 格涂色存钱墙</button>
-      <button class="tab-btn" data-tab="ledger">② 存钱流水与手动记一笔</button>
-      <button class="tab-btn" data-tab="wishes">③ 心愿管理 &amp; 成就勋章</button>
+      <button class="tab-btn active" data-tab="wall">① 涂色存钱墙</button>
+      <button class="tab-btn" data-tab="ledger">② 流水 &amp; 导 Excel</button>
+      <button class="tab-btn" data-tab="wishes">③ 心愿 &amp; 勋章</button>
+      <button class="tab-btn" data-tab="life">④ 年度 3 目标 &amp; 微习惯</button>
+      <button class="tab-btn" data-tab="review">⑤ 每月复盘 &amp; 进度 PDF</button>
     </nav>
 
     <!-- TAB 1: COLORING WALL -->
@@ -1295,7 +1406,10 @@
             <div class="card-title">存钱记录明细</div>
             <div class="card-sub">转盘、忍住没买、手动存的每一笔都清清楚楚（支持小数如 ¥9.9、¥13.14），可随时撤销或导出表格</div>
           </div>
-          <button class="btn btn-sm" id="btnExportCsv">导出 Excel 通用 CSV</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-sm btn-primary" id="btnExportXlsx" title="自动填入你全部真实数据与活公式的原生 Excel 表格">导出带数据 Excel (.xlsx)</button>
+            <button class="btn btn-sm" id="btnExportCsv">导出 CSV</button>
+          </div>
         </div>
 
         <div class="deposit-form">
@@ -1352,10 +1466,84 @@
       </div>
     </section>
 
+    <!-- TAB 4: ANNUAL 3 GOALS & HABIT-SAVINGS LINKAGE -->
+    <section id="panel-life" class="panel">
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-head">
+          <div>
+            <div class="card-title">2027 只做 3 件大事（年度目标拆解）</div>
+            <div class="card-sub">P 人防烂尾铁律：把精力留给 3 件真正重要的事，点标题可直接改，勾选里程碑自动同步到月复盘与 Excel</div>
+          </div>
+          <span class="pill" id="goalsOverallPill">总进度 0%</span>
+        </div>
+        <div id="goalsGrid" class="goals-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">防崩溃微习惯打卡 · 支持联动存钱罐</div>
+            <div class="card-sub">点格子打卡；设置了「联动存钱金额」的习惯，每打一次卡自动存进当前心愿罐（取消打卡同步撤回）！</div>
+          </div>
+          <div class="habit-add-row">
+            <select id="habitMonth" style="width:auto;font-size:12px;padding:6px 9px;"></select>
+            <input type="text" id="newHabitName" class="input" placeholder="新习惯（如：自己做饭）" style="width:155px;padding:6px 9px;font-size:12px;" maxlength="20" />
+            <input type="number" id="newHabitReward" class="input" placeholder="打卡存¥(选填)" min="0" max="9999" step="1" style="width:110px;padding:6px 9px;font-size:12px;" />
+            <button class="btn btn-primary btn-sm" id="btnAddHabit">添加习惯</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="habit-matrix" id="habitTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: AUTO-AGGREGATED MONTHLY REVIEW & PRINTABLE PROGRESS PDF -->
+    <section id="panel-review" class="panel">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">每月 3 分钟温柔复盘（本月战绩自动汇总，不用手填）</div>
+            <div class="card-sub">上方数字全部从你的存钱罐、习惯和目标实时联动算好；点右侧一键导出已填满数据的 A4 进度手账 PDF</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <select id="reviewMonth" style="width:auto;font-size:12.5px;padding:6px 10px;"></select>
+            <button class="btn btn-sm btn-primary" id="btnPrintPdf">打印 / 导出我的进度手账 PDF</button>
+            <button class="btn btn-sm" id="btnExportXlsx2">导出带数据 Excel (.xlsx)</button>
+          </div>
+        </div>
+
+        <div class="review-kpis" id="reviewKpis"></div>
+
+        <div class="review-grid">
+          <div>
+            <label class="field-lbl" for="revWin">1. 本月最有成就感 / 最开心的一件小事</label>
+            <textarea id="revWin" rows="4" placeholder="哪怕只是忍住没买三杯奶茶，或者坚持早睡了一周..."></textarea>
+          </div>
+          <div>
+            <label class="field-lbl" for="revSpend">2. 本月最值的一笔消费 &amp; 下次想避坑的消费</label>
+            <textarea id="revSpend" rows="4" placeholder="最值：...&#10;下次避坑：..."></textarea>
+          </div>
+          <div>
+            <label class="field-lbl" for="revNext">3. 下个月只重点微调 1 个小习惯</label>
+            <textarea id="revNext" rows="4" placeholder="具体、可执行，例如：发薪日先转一笔进应急小金库"></textarea>
+          </div>
+          <div>
+            <label class="field-lbl">4. 给这个月的自己打个能量分</label>
+            <div class="stars-row" id="reviewStars"></div>
+            <p class="card-sub" style="margin-top:12px;">全部文字实时自动保存；点上方「打印 / 导出我的进度手账 PDF」或「导出带数据 Excel (.xlsx)」会自动把你填的所有内容一并打包带走！</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <footer class="footer">
-      2027 治愈存钱手账 V2.3 · 原创单文件离线互动版 · 数据 100% 留在你本机，无广告无订阅
+      2027 治愈存钱 &amp; 人生秩序全能手账 V3.0 · 填一处全联动（含自动生成带公式 Excel 与进度 PDF）· 数据 100% 留在你本机
     </footer>
   </div>
+
+  <!-- AUTO-FILLED A4 PRINTABLE PROGRESS SHEET (visible on Print / Save as PDF) -->
+  <div id="printSheet" aria-hidden="true"></div>
 
   <!-- SHARE POSTER MODAL -->
   <div id="posterModal" class="modal-bg">
@@ -1534,6 +1722,59 @@
       ];
     }
 
+    function defaultGoals(isBlank = false) {
+      if (isBlank) {
+        return [
+          { id: 'g1', tag: '财务底气', name: '核心目标一（点我直接改）', deadline: '2027-12-31', milestones: [{ text: '写下第一个 1 周内能完成的小步子', done: false }] },
+          { id: 'g2', tag: '身体能量', name: '核心目标二（点我直接改）', deadline: '2027-09-30', milestones: [{ text: '写下第一个最小行动', done: false }] },
+          { id: 'g3', tag: '个人作品', name: '核心目标三（点我直接改）', deadline: '2027-06-30', milestones: [{ text: '写下第一个最小行动', done: false }] }
+        ];
+      }
+      return [
+        {
+          id: 'g1', tag: '财务底气', name: '稳稳存下 2027 第一桶安心存款', deadline: '2027-12-31',
+          milestones: [
+            { text: '设定好 3 只心愿分罐，发薪日先存再花', done: true },
+            { text: '点亮 52 周存钱墙一半以上格子', done: false },
+            { text: '跑通一项每月稳定赚 ¥500+ 的小副业', done: false }
+          ]
+        },
+        {
+          id: 'g2', tag: '身体能量', name: '体态轻盈，每周轻松运动 3 次', deadline: '2027-09-30',
+          milestones: [
+            { text: '挑好 2 套在家 15 分钟就能跟练的视频', done: true },
+            { text: '连续 4 周保持每周运动 3 次不硬扛', done: false },
+            { text: '晚上 12 点前放下手机养成稳定作息', done: false }
+          ]
+        },
+        {
+          id: 'g3', tag: '个人作品', name: '深耕 1 个拿得出手的个人副业/技能', deadline: '2027-06-30',
+          milestones: [
+            { text: '确定方向并上线第一个原创小成品', done: true },
+            { text: '稳定输出前 20 篇高质原创分享笔记', done: false },
+            { text: '收到来自陌生人的第一笔真实收入', done: false }
+          ]
+        }
+      ];
+    }
+
+    function defaultHabits(isBlank = false) {
+      if (isBlank) {
+        return [
+          { id: 'h1', name: '忍住没点奶茶', reward: 18, logs: {} },
+          { id: 'h2', name: '运动 / 拉伸 15 分钟', reward: 10, logs: {} },
+          { id: 'h3', name: '自己做饭省外卖', reward: 25, logs: {} },
+          { id: 'h4', name: '睡前阅读 10 页', reward: 0, logs: {} }
+        ];
+      }
+      return [
+        { id: 'h1', name: '忍住没点奶茶', reward: 18, logs: { '1': [1, 2, 4, 6, 8] } },
+        { id: 'h2', name: '运动 / 拉伸 15 分钟', reward: 10, logs: { '1': [1, 3, 5, 7] } },
+        { id: 'h3', name: '自己做饭省外卖', reward: 25, logs: { '1': [2, 3, 6] } },
+        { id: 'h4', name: '睡前阅读 10 页', reward: 0, logs: { '1': [1, 2, 3, 5, 7, 8] } }
+      ];
+    }
+
     function demoState() {
       return {
         isDemo: true,
@@ -1556,6 +1797,17 @@
         archivedWishes: [],
         capsule: { text: '', condition: 'any_wish', createdAt: '', opened: false, openedAt: '' },
         easter: { jarTaps: 0, starlightUnlocked: false },
+        activeMonth: 1,
+        goals: defaultGoals(false),
+        habits: defaultHabits(false),
+        reviews: {
+          '1': {
+            win: '第一次把存钱、目标和微习惯串在一起，每天花 10 秒点一下特别解压！',
+            spend: '最值：买了一盏暖光护眼台灯。\n下次避坑：少点深夜高糖奶茶外卖。',
+            next: '发薪日当天先点亮 2 个存钱格，把“花完再存”变成“先存再花”。',
+            rating: 4
+          }
+        },
         logs: [
           { id: 101, date: '2027-01-01', wishId: 'w1', tag: '工资存钱', amt: 1200, note: '2027 第一笔安心底气' },
           { id: 102, date: '2027-01-02', wishId: 'w2', tag: '转盘盲盒', amt: 22,   note: '幸运转盘抽中 ¥22' },
@@ -1589,6 +1841,10 @@
         archivedWishes: [],
         capsule: { text: '', condition: 'any_wish', createdAt: '', opened: false, openedAt: '' },
         easter: { jarTaps: state.easter ? state.easter.jarTaps : 0, starlightUnlocked: !!(state.easter && state.easter.starlightUnlocked) },
+        activeMonth: Math.min(12, Math.max(1, new Date().getMonth() + 1)),
+        goals: defaultGoals(true),
+        habits: defaultHabits(true),
+        reviews: {},
         logs: []
       };
     }
@@ -1615,7 +1871,8 @@
           tag: String(l.tag || '工资存钱'),
           amt: round2(Number(l.amt)),
           note: String(l.note || ''),
-          wallKey: l.wallKey ? String(l.wallKey) : null
+          wallKey: l.wallKey ? String(l.wallKey) : null,
+          habitKey: l.habitKey ? String(l.habitKey) : null
         }));
       if (!s.wallDone || typeof s.wallDone !== 'object') s.wallDone = {};
       if (!s.wallScale || typeof s.wallScale !== 'object') s.wallScale = {};
@@ -1634,6 +1891,26 @@
       if (s.theme === 'starlight') s.easter.starlightUnlocked = true;
       if (!THEME_POSTER[s.theme]) s.theme = 'cream';
       s.sound = s.sound !== false;
+      const am = Number(s.activeMonth);
+      s.activeMonth = (Number.isInteger(am) && am >= 1 && am <= 12) ? am : 1;
+      if (!Array.isArray(s.goals) || !s.goals.length) s.goals = defaultGoals(true);
+      s.goals = s.goals.slice(0, 3).map((g, gi) => ({
+        id: String((g && g.id) || ('g' + (gi + 1))),
+        tag: String((g && g.tag) || ('目标 0' + (gi + 1))),
+        name: String((g && g.name) || '核心目标').trim() || '核心目标',
+        deadline: String((g && g.deadline) || '2027-12-31'),
+        milestones: Array.isArray(g && g.milestones)
+          ? g.milestones.filter(m => m && m.text).map(m => ({ text: String(m.text), done: !!m.done }))
+          : []
+      }));
+      if (!Array.isArray(s.habits)) s.habits = defaultHabits(true);
+      s.habits = s.habits.filter(h => h && h.name).map((h, hi) => ({
+        id: String(h.id || ('h' + (hi + 1))),
+        name: String(h.name).trim(),
+        reward: Math.max(0, Math.min(9999, round2(Number(h.reward) || 0))),
+        logs: (h.logs && typeof h.logs === 'object') ? h.logs : {}
+      }));
+      if (!s.reviews || typeof s.reviews !== 'object') s.reviews = {};
       return s;
     }
 
@@ -2003,6 +2280,14 @@
           state.wallDone[wMode] = state.wallDone[wMode].filter(i => i !== wIdx);
         }
       }
+      if (target.habitKey) {
+        const [hid, hm, hdayStr] = target.habitKey.split(':');
+        const hday = Number(hdayStr);
+        const h = (state.habits || []).find(x => x.id === hid);
+        if (h && h.logs && Array.isArray(h.logs[hm])) {
+          h.logs[hm] = h.logs[hm].filter(d => d !== hday);
+        }
+      }
       // Clean up archived trophy jar if user manually deleted all of its logs (no ¥0 ghost jars)
       let prunedArchive = null;
       const archIdx = state.archivedWishes.findIndex(a => a.id === target.wishId);
@@ -2077,7 +2362,8 @@
         tag,
         amt: cleanAmt,
         note: note || tag,
-        wallKey: extra.wallKey || null
+        wallKey: extra.wallKey || null,
+        habitKey: extra.habitKey || null
       });
       save();
 
@@ -2560,6 +2846,713 @@
       `).join('');
     }
 
+    // === V3.0 Unified Modules: Annual 3 Goals + Habit-Savings Linkage + Auto Monthly Review ===
+    function getGoalsProgress() {
+      const allMs = (state.goals || []).flatMap(g => g.milestones || []);
+      const done = allMs.filter(m => m.done).length;
+      return { done, total: allMs.length, pct: allMs.length ? Math.round((done / allMs.length) * 100) : 0 };
+    }
+
+    function populateMonthSelects() {
+      const mVal = String(state.activeMonth || 1);
+      ['habitMonth', 'reviewMonth'].forEach(id => {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        if (sel.options.length !== 12) {
+          sel.innerHTML = Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}">2027 年 ${i + 1} 月</option>`).join('');
+        }
+        sel.value = mVal;
+      });
+    }
+
+    function renderGoals() {
+      const grid = document.getElementById('goalsGrid');
+      if (!grid) return;
+      const gp = getGoalsProgress();
+      const overallPill = document.getElementById('goalsOverallPill');
+      if (overallPill) overallPill.textContent = `总进度 ${gp.pct}% (${gp.done}/${gp.total})`;
+
+      grid.innerHTML = '';
+      (state.goals || []).forEach((g, gi) => {
+        const done = g.milestones.filter(m => m.done).length;
+        const pct = g.milestones.length ? Math.round((done / g.milestones.length) * 100) : 0;
+        const card = document.createElement('div');
+        card.className = 'goal-card';
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <span class="pill">GOAL 0${gi + 1} · ${escHtml(g.tag)}</span>
+            <span class="pill ${pct === 100 && g.milestones.length ? 'pill-gold' : ''}">${pct}%</span>
+          </div>
+          <input class="goal-name-inp" value="${escHtml(g.name)}" data-gname="${escHtml(g.id)}" maxlength="36" />
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-soft);">
+            <span>截止：${escHtml(g.deadline)}</span>
+            <span>已完成 ${done} / ${g.milestones.length}</span>
+          </div>
+          <div class="mini-bar" style="margin-top:0;"><div class="mini-fill" style="width:${pct}%"></div></div>
+          <ul class="ms-list">
+            ${g.milestones.map((ms, mi) => `
+              <li class="ms-item ${ms.done ? 'done' : ''}">
+                <input type="checkbox" ${ms.done ? 'checked' : ''} data-gms="${escHtml(g.id)}:${mi}" />
+                <span>${escHtml(ms.text)}</span>
+                <button class="del-x" style="font-size:14px;" data-gdel="${escHtml(g.id)}:${mi}" title="删除步骤">×</button>
+              </li>
+            `).join('')}
+          </ul>
+          <div style="display:flex;gap:6px;margin-top:auto;">
+            <input class="input" style="flex:1;padding:6px 9px;font-size:12px;" placeholder="新增一个具体小步骤..." data-gadd-inp="${escHtml(g.id)}" maxlength="40" />
+            <button class="btn btn-sm" data-gadd-btn="${escHtml(g.id)}">添加</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll('[data-gname]').forEach(inp => {
+        inp.onchange = () => {
+          const g = state.goals.find(x => x.id === inp.getAttribute('data-gname'));
+          if (g) { g.name = inp.value.trim().slice(0, 36) || g.name; save(); }
+        };
+      });
+      grid.querySelectorAll('[data-gms]').forEach(cb => {
+        cb.onchange = () => {
+          const [gid, mi] = cb.getAttribute('data-gms').split(':');
+          const g = state.goals.find(x => x.id === gid);
+          if (!g || !g.milestones[Number(mi)]) return;
+          g.milestones[Number(mi)].done = cb.checked;
+          save();
+          if (cb.checked) playCoinSound('coin');
+          renderGoals();
+          renderMonthlyReview();
+        };
+      });
+      grid.querySelectorAll('[data-gdel]').forEach(btn => {
+        btn.onclick = () => {
+          const [gid, mi] = btn.getAttribute('data-gdel').split(':');
+          const g = state.goals.find(x => x.id === gid);
+          if (g) { g.milestones.splice(Number(mi), 1); save(); renderGoals(); renderMonthlyReview(); }
+        };
+      });
+      grid.querySelectorAll('[data-gadd-btn]').forEach(btn => {
+        btn.onclick = () => {
+          const gid = btn.getAttribute('data-gadd-btn');
+          const inp = grid.querySelector(`[data-gadd-inp="${gid}"]`);
+          const text = inp ? inp.value.trim() : '';
+          if (!text) return;
+          const g = state.goals.find(x => x.id === gid);
+          if (g) { g.milestones.push({ text, done: false }); save(); renderGoals(); renderMonthlyReview(); }
+        };
+      });
+      grid.querySelectorAll('[data-gadd-inp]').forEach(inp => {
+        inp.onkeydown = e => {
+          if (e.key === 'Enter') {
+            const gid = inp.getAttribute('data-gadd-inp');
+            const btn = grid.querySelector(`[data-gadd-btn="${gid}"]`);
+            if (btn) btn.click();
+          }
+        };
+      });
+    }
+
+    function renderHabits() {
+      const table = document.getElementById('habitTable');
+      if (!table) return;
+      const m = String(state.activeMonth || 1);
+      const daysInMonth = new Date(2027, Number(m), 0).getDate();
+      let html = `<thead><tr><th class="h-col">微习惯（带金额则联动存钱罐）</th>`;
+      for (let d = 1; d <= daysInMonth; d++) html += `<th>${d}</th>`;
+      html += `<th>本月</th><th></th></tr></thead><tbody>`;
+
+      (state.habits || []).forEach(h => {
+        const doneDays = (h.logs && Array.isArray(h.logs[m])) ? h.logs[m] : [];
+        const rTag = h.reward > 0 ? `<span class="h-reward-tag">+${fmt(h.reward)}</span>` : '';
+        html += `<tr><td class="h-col">${escHtml(h.name)}${rTag}</td>`;
+        for (let d = 1; d <= daysInMonth; d++) {
+          const on = doneDays.includes(d);
+          html += `<td><button class="h-cell ${on ? 'on' : ''}" data-hcell="${escHtml(h.id)}:${d}">${on ? '✓' : ''}</button></td>`;
+        }
+        html += `<td style="font-weight:800;color:var(--sage);text-align:center;white-space:nowrap;">${doneDays.length}天</td>`;
+        html += `<td><button class="del-x" data-hdel="${escHtml(h.id)}" title="删除习惯">×</button></td></tr>`;
+      });
+      html += `</tbody>`;
+      table.innerHTML = html;
+
+      table.querySelectorAll('[data-hcell]').forEach(btn => {
+        btn.onclick = () => {
+          const [hid, dayStr] = btn.getAttribute('data-hcell').split(':');
+          const day = Number(dayStr);
+          const h = state.habits.find(x => x.id === hid);
+          if (!h) return;
+          h.logs = h.logs || {};
+          h.logs[m] = Array.isArray(h.logs[m]) ? h.logs[m] : [];
+          const hKey = `${hid}:${m}:${day}`;
+          if (h.logs[m].includes(day)) {
+            const matchLog = state.logs.slice().reverse().find(l => l.habitKey === hKey);
+            if (matchLog) {
+              const archived = state.archivedWishes.find(a => a.id === matchLog.wishId);
+              if (archived) {
+                showToast(`该次打卡奖励已随「${archived.name}」封存入陈列架，如需调整请到明细页`, null, 3800);
+                return;
+              }
+              removeLogById(matchLog.id);
+              showToast(`已取消 ${m}月${day}日「${h.name}」并撤回 ${fmt(matchLog.amt)}`);
+            } else {
+              h.logs[m] = h.logs[m].filter(x => x !== day);
+              save();
+              renderHabits();
+              renderMonthlyReview();
+            }
+          } else {
+            h.logs[m].push(day);
+            if (h.reward > 0) {
+              addDeposit(h.reward, '习惯联动', `微习惯「${h.name}」${m}月${day}日打卡奖励`, state.activeWishId, { habitKey: hKey, sourceEl: btn });
+            } else {
+              save();
+              playCoinSound('tick');
+              renderHabits();
+              renderMonthlyReview();
+              showToast(`✓ 已打卡「${h.name}」(${m}月${day}日)`);
+            }
+          }
+        };
+      });
+      table.querySelectorAll('[data-hdel]').forEach(btn => {
+        btn.onclick = () => {
+          const hid = btn.getAttribute('data-hdel');
+          state.habits = state.habits.filter(x => x.id !== hid);
+          save();
+          renderHabits();
+          renderMonthlyReview();
+        };
+      });
+    }
+
+    function getMonthStats(mNum) {
+      const mStr = String(mNum).padStart(2, '0');
+      const mLogs = state.logs.filter(l => {
+        const parts = String(l.date || '').split('-');
+        return parts.length >= 2 && parts[1] === mStr;
+      });
+      const mSaved = round2(mLogs.reduce((s, l) => s + Number(l.amt), 0));
+      const mDays = new Set(mLogs.map(l => l.date)).size;
+      const mNoBuy = round2(mLogs.filter(l => l.tag === '忍住没买' || l.tag === '习惯联动').reduce((s, l) => s + Number(l.amt), 0));
+      const mHabits = (state.habits || []).reduce((s, h) => s + ((h.logs && Array.isArray(h.logs[String(mNum)])) ? h.logs[String(mNum)].length : 0), 0);
+      return { mSaved, mDays, mNoBuy, mHabits, mCount: mLogs.length };
+    }
+
+    function renderMonthlyReview() {
+      const kpiEl = document.getElementById('reviewKpis');
+      if (!kpiEl) return;
+      const mNum = Number(state.activeMonth || 1);
+      const mKey = String(mNum);
+      const ms = getMonthStats(mNum);
+      const gp = getGoalsProgress();
+      kpiEl.innerHTML = `
+        <div class="rkpi"><div class="rkpi-lbl">${mNum} 月已自动汇总存入</div><div class="rkpi-val" style="color:var(--sage);">${fmt(ms.mSaved)}</div></div>
+        <div class="rkpi"><div class="rkpi-lbl">${mNum} 月存钱天数 / 笔数</div><div class="rkpi-val">${ms.mDays}天 · ${ms.mCount}笔</div></div>
+        <div class="rkpi"><div class="rkpi-lbl">${mNum} 月忍住没买+习惯联动</div><div class="rkpi-val" style="color:var(--terra);">${fmt(ms.mNoBuy)}</div></div>
+        <div class="rkpi"><div class="rkpi-lbl">微习惯打卡 / 年度目标</div><div class="rkpi-val">${ms.mHabits}次 · ${gp.pct}%</div></div>
+      `;
+
+      const rev = (state.reviews && state.reviews[mKey]) ? state.reviews[mKey] : { win: '', spend: '', next: '', rating: 0 };
+      const winEl = document.getElementById('revWin');
+      const spendEl = document.getElementById('revSpend');
+      const nextEl = document.getElementById('revNext');
+      if (document.activeElement !== winEl) winEl.value = rev.win || '';
+      if (document.activeElement !== spendEl) spendEl.value = rev.spend || '';
+      if (document.activeElement !== nextEl) nextEl.value = rev.next || '';
+
+      const stars = document.getElementById('reviewStars');
+      stars.innerHTML = '';
+      for (let i = 1; i <= 5; i++) {
+        const b = document.createElement('button');
+        b.className = 'star-pick' + (i <= (rev.rating || 0) ? ' on' : '');
+        b.textContent = '★';
+        b.onclick = () => {
+          state.reviews[mKey] = Object.assign({ win: '', spend: '', next: '', rating: 0 }, state.reviews[mKey], { rating: i });
+          save();
+          playCoinSound('tick');
+          renderMonthlyReview();
+        };
+        stars.appendChild(b);
+      }
+    }
+
+    // === V3.0 Auto-Filled A4 Printable Progress PDF ===
+    function renderPrintSheet() {
+      const sheet = document.getElementById('printSheet');
+      if (!sheet) return;
+      const { totalSaved, activeSaved, activeGoal, noBuyTotal, uniqueDays } = getTotals();
+      const rawPct = activeGoal > 0 ? Math.round((activeSaved / activeGoal) * 100) : 0;
+      const curMode = state.wallMode || '52_15k';
+      const curArr = getWallAmounts(curMode);
+      const curDone = (state.wallDone && state.wallDone[curMode]) ? state.wallDone[curMode] : [];
+      const curPlan = WALL_PLANS[curMode] || WALL_PLANS['52_15k'];
+      const mNum = Number(state.activeMonth || 1);
+      const rev = (state.reviews && state.reviews[String(mNum)]) || { win: '', spend: '', next: '', rating: 0 };
+      const gp = getGoalsProgress();
+      const archHtml = state.archivedWishes.length
+        ? `<div style="margin-top:6px;font-size:11px;color:#8A5E14;">已封存满罐：${state.archivedWishes.map(a => `【已达成】${escHtml(a.name)} ${fmt(getWishSaved(a.id))} (${escHtml(a.completedAt)})`).join('  ·  ')}</div>`
+        : '';
+
+      sheet.innerHTML = `
+        <div class="ps-head">
+          <div>
+            <div style="font-size:10px;letter-spacing:0.14em;color:#4B6E58;font-weight:700;">2027 HEALING SAVINGS &amp; LIFE ORDER · 个人进度手账单</div>
+            <div class="ps-title">${escHtml(state.title || '2027 · 我的治愈存钱罐')}</div>
+          </div>
+          <div style="text-align:right;font-size:11px;color:#6C645B;">导出日期：${escHtml(todayStr())}<br/>已坚持存钱 ${uniqueDays} 天</div>
+        </div>
+        <div class="ps-kpis">
+          <div class="ps-kpi"><small>2027 全罐累计已存</small><strong>${fmt(totalSaved)}</strong></div>
+          <div class="ps-kpi"><small>在攒目标达成度</small><strong>${rawPct}% (${fmt(activeGoal)})</strong></div>
+          <div class="ps-kpi"><small>忍住没买省下</small><strong>${fmt(noBuyTotal)}</strong></div>
+          <div class="ps-kpi"><small>年度 3 目标总进度</small><strong>${gp.pct}% (${gp.done}/${gp.total})</strong></div>
+        </div>
+        <div class="ps-sec">
+          <div class="ps-sec-h">一、我的心愿分罐进度</div>
+          <div class="ps-wishes">
+            ${state.wishes.map((w, i) => {
+              const s = getWishSaved(w.id);
+              const p = w.target > 0 ? Math.round((s / w.target) * 100) : 0;
+              return `<div class="ps-box">
+                <div style="font-weight:700;">0${i + 1} · ${escHtml(w.name)}</div>
+                <div style="color:#4B6E58;font-weight:700;margin-top:2px;">${fmt(s)} / ${fmt(w.target)} (${p}%)</div>
+                <div class="ps-bar"><div style="width:${Math.min(100, p)}%"></div></div>
+              </div>`;
+            }).join('')}
+          </div>
+          ${archHtml}
+        </div>
+        <div class="ps-sec">
+          <div class="ps-sec-h">二、${escHtml(curPlan.label)}（已点亮 ${curDone.length} / ${curArr.length} 格 · 第 ${getWallRoundNum(curMode)} 轮）</div>
+          <div class="ps-dots ${curMode === '100_5k' ? 'd100' : ''}">
+            ${curArr.map((_, idx) => `<div class="ps-dot ${curDone.includes(idx) ? 'on' : ''}"></div>`).join('')}
+          </div>
+        </div>
+        <div class="ps-sec">
+          <div class="ps-sec-h">三、2027 只做 3 件事（年度目标拆解）</div>
+          <div class="ps-wishes">
+            ${(state.goals || []).map((g, gi) => {
+              const done = g.milestones.filter(m => m.done).length;
+              const p = g.milestones.length ? Math.round((done / g.milestones.length) * 100) : 0;
+              return `<div class="ps-box">
+                <div style="font-weight:700;">0${gi + 1} · ${escHtml(g.name)} (${p}%)</div>
+                <div style="margin-top:4px;line-height:1.5;color:#4E4841;">
+                  ${g.milestones.map(m => `${m.done ? '☑' : '☐'} ${escHtml(m.text)}`).join('<br/>')}
+                </div>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>
+        <div class="ps-sec">
+          <div class="ps-sec-h">四、${mNum} 月温柔复盘（能量分：${'★'.repeat(rev.rating || 0)}${'☆'.repeat(5 - (rev.rating || 0))}）</div>
+          <div class="ps-box" style="line-height:1.65;">
+            <div><strong>本月小成就：</strong>${escHtml(rev.win || '（待补充）')}</div>
+            <div><strong>消费复盘：</strong>${escHtml(rev.spend || '（待补充）')}</div>
+            <div><strong>下月微调 1 件事：</strong>${escHtml(rev.next || '（待补充）')}</div>
+          </div>
+        </div>
+        <div class="ps-foot">不靠意志力硬抠，慢慢攒下属于自己的底气 · 2027 治愈存钱 &amp; 人生秩序全能手账 V3.0 自动生成</div>
+      `;
+    }
+
+    function printProgressPdf() {
+      renderPrintSheet();
+      window.print();
+    }
+
+    // === V3.0 Zero-Dependency Native Styled & Live-Formula Excel (.xlsx) Generator ===
+    function xmlEsc(s) {
+      return String(s == null ? '' : s)
+        .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+    }
+
+    function xlsxCol(n) {
+      let r = '';
+      while (n > 0) { const rem = (n - 1) % 26; r = String.fromCharCode(65 + rem) + r; n = Math.floor((n - 1) / 26); }
+      return r;
+    }
+
+    function buildXlsxSheetXml(rows, colWidths, merges = [], freezeRow = 0) {
+      let xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">';
+      if (freezeRow > 0) {
+        xml += `<sheetViews><sheetView workbookViewId="0"><pane ySplit="${freezeRow}" topLeftCell="A${freezeRow + 1}" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>`;
+      }
+      xml += '<cols>' + colWidths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('') + '</cols><sheetData>';
+      rows.forEach((row, ri) => {
+        const rIdx = ri + 1;
+        const ht = row.h ? ` ht="${row.h}" customHeight="1"` : '';
+        xml += `<row r="${rIdx}"${ht}>`;
+        row.c.forEach((cell, ci) => {
+          const ref = xlsxCol(ci + 1) + rIdx;
+          if (cell == null || cell === '') { xml += `<c r="${ref}"/>`; return; }
+          const obj = (typeof cell === 'object') ? cell : { v: cell, s: 0 };
+          const s = obj.s || 0;
+          if (obj.f) {
+            xml += `<c r="${ref}" s="${s}"><f>${xmlEsc(obj.v)}</f></c>`;
+          } else if (typeof obj.v === 'number' && Number.isFinite(obj.v)) {
+            xml += `<c r="${ref}" s="${s}"><v>${obj.v}</v></c>`;
+          } else if (obj.v == null || obj.v === '') {
+            xml += `<c r="${ref}" s="${s}"/>`;
+          } else {
+            xml += `<c r="${ref}" s="${s}" t="inlineStr"><is><t>${xmlEsc(obj.v)}</t></is></c>`;
+          }
+        });
+        xml += '</row>';
+      });
+      xml += '</sheetData>';
+      if (merges.length) {
+        xml += `<mergeCells count="${merges.length}">` + merges.map(m => `<mergeCell ref="${m}"/>`).join('') + '</mergeCells>';
+      }
+      return xml + '</worksheet>';
+    }
+
+    // Pure-JS PKZIP (STORE mode, CRC32 verified) for zero-dependency .xlsx packaging
+    const CRC32_TABLE = (() => {
+      const t = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        t[i] = c >>> 0;
+      }
+      return t;
+    })();
+    function crc32Bytes(bytes) {
+      let c = 0xFFFFFFFF;
+      for (let i = 0; i < bytes.length; i++) c = CRC32_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+      return (c ^ 0xFFFFFFFF) >>> 0;
+    }
+    function buildZipBlob(entries, mimeType) {
+      const enc = new TextEncoder();
+      const locals = [];
+      const centrals = [];
+      let offset = 0;
+      entries.forEach(({ name, content }) => {
+        const nameB = enc.encode(name);
+        const dataB = enc.encode(content);
+        const crc = crc32Bytes(dataB);
+        const lfh = new Uint8Array(30 + nameB.length);
+        const lv = new DataView(lfh.buffer);
+        lv.setUint32(0, 0x04034B50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0x5A21, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, dataB.length, true);
+        lv.setUint32(22, dataB.length, true);
+        lv.setUint16(26, nameB.length, true);
+        lv.setUint16(28, 0, true);
+        lfh.set(nameB, 30);
+        locals.push(lfh, dataB);
+
+        const cdh = new Uint8Array(46 + nameB.length);
+        const cv = new DataView(cdh.buffer);
+        cv.setUint32(0, 0x02014B50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0x5A21, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, dataB.length, true);
+        cv.setUint32(24, dataB.length, true);
+        cv.setUint16(28, nameB.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        cdh.set(nameB, 46);
+        centrals.push(cdh);
+        offset += lfh.length + dataB.length;
+      });
+      const cdSize = centrals.reduce((s, b) => s + b.length, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054B50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, cdSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+      return new Blob([...locals, ...centrals, eocd], { type: mimeType });
+    }
+
+    function buildNativeXlsxBlob() {
+      const wishMap = {};
+      state.wishes.forEach(w => { wishMap[w.id] = w.name; });
+      state.archivedWishes.forEach(a => { wishMap[a.id] = `${a.name} (已封存)`; });
+
+      const logLastRow = Math.max(3, state.logs.length + 2);
+      const logEndFormulaRow = Math.max(200, logLastRow + 50);
+
+      // Sheet 2: 存钱明细流水
+      const ledgerRows = [
+        { h: 28, c: [{ v: `${state.title || '2027 治愈存钱罐'} · 存钱明细流水`, s: 1 }, '', '', '', '', ''] },
+        { h: 22, c: [{ v: '日期', s: 3 }, { v: '月份', s: 3 }, { v: '归属心愿罐', s: 3 }, { v: '来源分类', s: 3 }, { v: '金额 (¥)', s: 3 }, { v: '备注', s: 3 }] }
+      ];
+      state.logs.forEach(l => {
+        const mNum = Number(String(l.date || '').split('-')[1]) || 1;
+        ledgerRows.push({
+          h: 20,
+          c: [
+            { v: l.date, s: 4 },
+            { v: mNum, s: 4 },
+            { v: wishMap[l.wishId] || l.archivedName || '默认罐子', s: 0 },
+            { v: l.tag, s: 4 },
+            { v: round2(l.amt), s: 5 },
+            { v: l.note || '', s: 0 }
+          ]
+        });
+      });
+      if (!state.logs.length) {
+        ledgerRows.push({ h: 20, c: [{ v: todayStr(), s: 4 }, { v: 1, s: 4 }, { v: state.wishes[0].name, s: 0 }, { v: '工资存钱', s: 4 }, { v: 0, s: 5 }, { v: '可在此表继续新增行，总览公式自动重算', s: 0 }] });
+      }
+
+      // Sheet 1: 年度总览看板 (All totals computed via LIVE Excel formulas!)
+      const ovRows = [
+        { h: 30, c: [{ v: `${state.title || '2027 治愈存钱罐'} · 自动联动年度总览看板`, s: 1 }, '', '', '', ''] },
+        { h: 20, c: [{ v: `由互动手账自动生成 (${todayStr()}) · 修改“存钱明细流水”表格，本页公式会自动重算`, s: 2 }, '', '', '', ''] },
+        { h: 22, c: [{ v: '核心汇总指标', s: 3 }, { v: '实时自动计算值', s: 3 }, { v: '说明', s: 3 }, '', ''] },
+        { h: 22, c: [{ v: '2027 全罐累计已存', s: 7 }, { v: `SUM('存钱明细流水'!E3:E${logEndFormulaRow})`, f: true, s: 8 }, { v: '自动汇总全部流水（含已封存满罐）', s: 0 }, '', ''] },
+        { h: 22, c: [{ v: '忍住没买累计省下', s: 0 }, { v: `SUMIF('存钱明细流水'!D3:D${logEndFormulaRow},"忍住没买",'存钱明细流水'!E3:E${logEndFormulaRow})`, f: true, s: 10 }, { v: '自动汇总所有“忍住没买”省钱记录', s: 0 }, '', ''] },
+        { h: 22, c: [{ v: '习惯打卡联动存入', s: 0 }, { v: `SUMIF('存钱明细流水'!D3:D${logEndFormulaRow},"习惯联动",'存钱明细流水'!E3:E${logEndFormulaRow})`, f: true, s: 5 }, { v: '自动汇总微习惯打卡触发的存款', s: 0 }, '', ''] },
+        { h: 22, c: [{ v: '当前在攒心愿总目标', s: 0 }, { v: 'SUM(C10:C12)', f: true, s: 5 }, { v: '下方 3 只在攒心愿目标之和', s: 0 }, '', ''] },
+        { h: 22, c: [{ v: '总体达成率', s: 7 }, { v: 'IF(B7>0,B4/B7,0)', f: true, s: 9 }, { v: '超过 100% 即进入超额自由期', s: 0 }, '', ''] },
+        { h: 22, c: [{ v: '心愿罐名称', s: 3 }, { v: '已存金额 (自动公式)', s: 3 }, { v: '目标金额', s: 3 }, { v: '达成进度', s: 3 }, { v: '状态', s: 3 }] }
+      ];
+      state.wishes.slice(0, 3).forEach((w, idx) => {
+        const r = 10 + idx;
+        ovRows.push({
+          h: 21,
+          c: [
+            { v: w.name, s: 0 },
+            { v: `SUMIF('存钱明细流水'!C3:C${logEndFormulaRow},A${r},'存钱明细流水'!E3:E${logEndFormulaRow})`, f: true, s: 5 },
+            { v: round2(w.target), s: 5 },
+            { v: `IF(C${r}>0,B${r}/C${r},0)`, f: true, s: 6 },
+            { v: `IF(B${r}>=C${r},"已存满 ✓","攒钱中")`, f: true, s: 4 }
+          ]
+        });
+      });
+      if (state.archivedWishes.length) {
+        ovRows.push({ h: 22, c: [{ v: '已封存满罐陈列架', s: 3 }, { v: '封存实额 (自动公式)', s: 3 }, { v: '原目标', s: 3 }, { v: '达成日期', s: 3 }, { v: '状态', s: 3 }] });
+        state.archivedWishes.forEach(a => {
+          const matchName = `${a.name} (已封存)`;
+          ovRows.push({
+            h: 20,
+            c: [
+              { v: a.name, s: 0 },
+              { v: `SUMIF('存钱明细流水'!C3:C${logEndFormulaRow},"${matchName.replace(/"/g, '""')}",'存钱明细流水'!E3:E${logEndFormulaRow})`, f: true, s: 8 },
+              { v: round2(a.target), s: 5 },
+              { v: a.completedAt, s: 4 },
+              { v: '已达成封存', s: 4 }
+            ]
+          });
+        });
+      }
+      ovRows.push({ h: 12, c: ['', '', '', '', ''] });
+      ovRows.push({ h: 22, c: [{ v: '月份', s: 3 }, { v: '本月存入 (自动公式)', s: 3 }, { v: '存入笔数', s: 3 }, '', ''] });
+      for (let m = 1; m <= 12; m++) {
+        ovRows.push({
+          h: 20,
+          c: [
+            { v: m, s: 4 },
+            { v: `SUMIF('存钱明细流水'!B3:B${logEndFormulaRow},${m},'存钱明细流水'!E3:E${logEndFormulaRow})`, f: true, s: 5 },
+            { v: `COUNTIF('存钱明细流水'!B3:B${logEndFormulaRow},${m})`, f: true, s: 4 },
+            '', ''
+          ]
+        });
+      }
+
+      // Sheet 3: 涂色存钱墙进度
+      const curMode = state.wallMode || '52_15k';
+      const curArr = getWallAmounts(curMode);
+      const curDone = (state.wallDone && state.wallDone[curMode]) ? state.wallDone[curMode] : [];
+      const curPlan = WALL_PLANS[curMode] || WALL_PLANS['52_15k'];
+      const wallRows = [
+        { h: 28, c: [{ v: `${curPlan.label} · 第 ${getWallRoundNum(curMode)} 轮涂色进度`, s: 1 }, '', '', ''] },
+        { h: 22, c: [{ v: '格子编号', s: 3 }, { v: '本格金额', s: 3 }, { v: '打卡状态', s: 3 }, { v: '已入账金额 (公式)', s: 3 }] }
+      ];
+      curArr.forEach((amt, idx) => {
+        const r = idx + 3;
+        const lbl = curMode === '100_5k' ? `#${idx + 1}` : `W${String(idx + 1).padStart(2, '0')}`;
+        wallRows.push({
+          h: 19,
+          c: [
+            { v: lbl, s: 4 },
+            { v: round2(amt), s: 5 },
+            { v: curDone.includes(idx) ? '已涂' : '未涂', s: 4 },
+            { v: `IF(C${r}="已涂",B${r},0)`, f: true, s: 5 }
+          ]
+        });
+      });
+      const wEnd = curArr.length + 2;
+      wallRows.push({
+        h: 22,
+        c: [
+          { v: '本轮汇总', s: 7 },
+          { v: `SUM(B3:B${wEnd})`, f: true, s: 8 },
+          { v: `COUNTIF(C3:C${wEnd},"已涂")&" / ${curArr.length} 格"`, f: true, s: 7 },
+          { v: `SUM(D3:D${wEnd})`, f: true, s: 8 }
+        ]
+      });
+
+      // Sheet 4: 目标习惯与复盘
+      const lifeRows = [
+        { h: 28, c: [{ v: '2027 年度 3 大目标 · 微习惯与月度复盘', s: 1 }, '', '', ''] },
+        { h: 22, c: [{ v: '目标标签', s: 3 }, { v: '年度核心目标', s: 3 }, { v: '截止日期', s: 3 }, { v: '里程碑完成情况', s: 3 }] }
+      ];
+      (state.goals || []).forEach(g => {
+        const done = g.milestones.filter(m => m.done).length;
+        const detail = g.milestones.map(m => `${m.done ? '[✓]' : '[ ]'} ${m.text}`).join('；');
+        lifeRows.push({ h: 22, c: [{ v: g.tag, s: 4 }, { v: g.name, s: 0 }, { v: g.deadline, s: 4 }, { v: `${done}/${g.milestones.length}：${detail}`, s: 0 }] });
+      });
+      lifeRows.push({ h: 12, c: ['', '', '', ''] });
+      lifeRows.push({ h: 22, c: [{ v: '微习惯项目', s: 3 }, { v: '单次联动存钱', s: 3 }, { v: '全年累计打卡天数', s: 3 }, { v: '当前月打卡天数', s: 3 }] });
+      (state.habits || []).forEach(h => {
+        const allDays = Object.values(h.logs || {}).reduce((s, arr) => s + (Array.isArray(arr) ? arr.length : 0), 0);
+        const curDays = (h.logs && Array.isArray(h.logs[String(state.activeMonth || 1)])) ? h.logs[String(state.activeMonth || 1)].length : 0;
+        lifeRows.push({ h: 20, c: [{ v: h.name, s: 0 }, { v: round2(h.reward || 0), s: 5 }, { v: allDays, s: 4 }, { v: curDays, s: 4 }] });
+      });
+      lifeRows.push({ h: 12, c: ['', '', '', ''] });
+      lifeRows.push({ h: 22, c: [{ v: '月份', s: 3 }, { v: '本月小成就', s: 3 }, { v: '消费复盘', s: 3 }, { v: '下月微调 & 能量分', s: 3 }] });
+      for (let m = 1; m <= 12; m++) {
+        const rev = (state.reviews && state.reviews[String(m)]) || null;
+        if (rev && (rev.win || rev.spend || rev.next || rev.rating)) {
+          lifeRows.push({
+            h: 24,
+            c: [
+              { v: `${m}月`, s: 4 },
+              { v: rev.win || '', s: 0 },
+              { v: rev.spend || '', s: 0 },
+              { v: `${rev.next || ''}（${rev.rating || 0}/5星）`, s: 0 }
+            ]
+          });
+        }
+      }
+
+      const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <numFmts count="2">
+    <numFmt numFmtId="164" formatCode="&quot;¥&quot;#,##0.00"/>
+    <numFmt numFmtId="165" formatCode="0.0%"/>
+  </numFmts>
+  <fonts count="5">
+    <font><sz val="10"/><color rgb="FF24201C"/><name val="Microsoft YaHei UI"/></font>
+    <font><b/><sz val="13"/><color rgb="FFFFFDF9"/><name val="Microsoft YaHei UI"/></font>
+    <font><sz val="9.5"/><color rgb="FF6C645B"/><name val="Microsoft YaHei UI"/></font>
+    <font><b/><sz val="10"/><color rgb="FF24201C"/><name val="Microsoft YaHei UI"/></font>
+    <font><b/><sz val="10"/><color rgb="FF4B6E58"/><name val="Microsoft YaHei UI"/></font>
+  </fonts>
+  <fills count="7">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF4B6E58"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFF6F1E8"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFEAE2D5"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFE5EFE8"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFF8E8E0"/></patternFill></fill>
+  </fills>
+  <borders count="2">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+    <border>
+      <left style="thin"><color rgb="FFE2D9CC"/></left>
+      <right style="thin"><color rgb="FFE2D9CC"/></right>
+      <top style="thin"><color rgb="FFE2D9CC"/></top>
+      <bottom style="thin"><color rgb="FFE2D9CC"/></bottom>
+      <diagonal/>
+    </border>
+  </borders>
+  <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+  <cellXfs count="11">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" applyBorder="1"><alignment vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="1" fillId="2" borderId="0" applyFont="1" applyFill="1"><alignment horizontal="left" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="2" fillId="3" borderId="0" applyFont="1" applyFill="1"><alignment horizontal="left" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="3" fillId="4" borderId="1" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" applyBorder="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="164" fontId="0" fillId="0" borderId="1" applyNumberFormat="1" applyBorder="1"><alignment horizontal="right" vertical="center"/></xf>
+    <xf numFmtId="165" fontId="0" fillId="0" borderId="1" applyNumberFormat="1" applyBorder="1"><alignment horizontal="right" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="4" fillId="5" borderId="1" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="left" vertical="center"/></xf>
+    <xf numFmtId="164" fontId="4" fillId="5" borderId="1" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="right" vertical="center"/></xf>
+    <xf numFmtId="165" fontId="4" fillId="5" borderId="1" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="right" vertical="center"/></xf>
+    <xf numFmtId="164" fontId="3" fillId="6" borderId="1" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="right" vertical="center"/></xf>
+  </cellXfs>
+</styleSheet>`;
+
+      const s1 = buildXlsxSheetXml(ovRows, [24, 18, 16, 14, 14], ['A1:E1', 'A2:E2'], 2);
+      const s2 = buildXlsxSheetXml(ledgerRows, [14, 8, 22, 14, 14, 34], ['A1:F1'], 2);
+      const s3 = buildXlsxSheetXml(wallRows, [12, 14, 14, 18], ['A1:D1'], 2);
+      const s4 = buildXlsxSheetXml(lifeRows, [16, 28, 16, 42], ['A1:D1'], 2);
+
+      const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+  <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+  <Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+  <Override PartName="/xl/worksheets/sheet3.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+  <Override PartName="/xl/worksheets/sheet4.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+</Types>`;
+
+      const rootRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+
+      const wbXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets>
+    <sheet name="年度总览看板" sheetId="1" r:id="rId1"/>
+    <sheet name="存钱明细流水" sheetId="2" r:id="rId2"/>
+    <sheet name="涂色存钱墙进度" sheetId="3" r:id="rId3"/>
+    <sheet name="目标习惯与复盘" sheetId="4" r:id="rId4"/>
+  </sheets>
+  <calcPr calcId="191029" fullCalcOnLoad="1"/>
+</workbook>`;
+
+      const wbRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>
+  <Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet3.xml"/>
+  <Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet4.xml"/>
+  <Relationship Id="rId5" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+
+      return buildZipBlob([
+        { name: '[Content_Types].xml', content: contentTypes },
+        { name: '_rels/.rels', content: rootRels },
+        { name: 'xl/workbook.xml', content: wbXml },
+        { name: 'xl/_rels/workbook.xml.rels', content: wbRels },
+        { name: 'xl/styles.xml', content: stylesXml },
+        { name: 'xl/worksheets/sheet1.xml', content: s1 },
+        { name: 'xl/worksheets/sheet2.xml', content: s2 },
+        { name: 'xl/worksheets/sheet3.xml', content: s3 },
+        { name: 'xl/worksheets/sheet4.xml', content: s4 }
+      ], 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    }
+
+    function exportNativeXlsx() {
+      const blob = buildNativeXlsxBlob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `2027_治愈存钱与秩序账本_${todayStr()}.xlsx`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast('✨ 已生成带全部真实数据与活公式的原生 Excel (.xlsx)！', null, 4000);
+    }
+
     // Compatible roundRect helper for older Safari & mobile WebViews
     function drawRoundRect(ctx, x, y, w, h, r) {
       const radius = Math.min(r, w / 2, h / 2);
@@ -2778,6 +3771,10 @@
       renderWall();
       renderLogs();
       renderWishEditorAndBadges();
+      populateMonthSelects();
+      renderGoals();
+      renderHabits();
+      renderMonthlyReview();
     }
 
     function resetWheelUI() {
@@ -3355,6 +4352,49 @@
       showToast('已导出 Excel 通用 CSV 表格 ✓');
     };
 
+    // V3.0 Unified Event Bindings: XLSX Export, A4 Print PDF, Habit Add, Month Switch, Review Inputs
+    document.getElementById('btnExportXlsx').onclick = exportNativeXlsx;
+    document.getElementById('btnExportXlsx2').onclick = exportNativeXlsx;
+    document.getElementById('btnPrintPdf').onclick = printProgressPdf;
+
+    ['habitMonth', 'reviewMonth'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.onchange = e => {
+        state.activeMonth = Number(e.target.value) || 1;
+        save();
+        populateMonthSelects();
+        renderHabits();
+        renderMonthlyReview();
+      };
+    });
+
+    function addNewHabit() {
+      const nameInp = document.getElementById('newHabitName');
+      const rewInp = document.getElementById('newHabitReward');
+      const name = nameInp.value.trim().slice(0, 20);
+      if (!name) { showToast('先写个微习惯名称吧～'); return; }
+      const reward = Math.max(0, Math.min(9999, round2(Number(rewInp.value) || 0)));
+      state.habits.push({ id: 'h_' + nextLogId(), name, reward, logs: {} });
+      nameInp.value = '';
+      rewInp.value = '';
+      save();
+      renderHabits();
+      showToast(reward > 0 ? `已添加习惯「${name}」（每次打卡自动存 ${fmt(reward)}）` : `已添加微习惯「${name}」✓`);
+    }
+    document.getElementById('btnAddHabit').onclick = addNewHabit;
+    document.getElementById('newHabitName').onkeydown = e => { if (e.key === 'Enter') addNewHabit(); };
+
+    [['revWin', 'win'], ['revSpend', 'spend'], ['revNext', 'next']].forEach(([elId, field]) => {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.oninput = () => {
+        const mKey = String(state.activeMonth || 1);
+        state.reviews[mKey] = Object.assign({ win: '', spend: '', next: '', rating: 0 }, state.reviews[mKey], { [field]: el.value });
+        save();
+      };
+    });
+
     // URL preview params
     if (qParams.get('nodemo') === '1') state.hideDemo = true;
     if (qParams.get('theme') && THEME_POSTER[qParams.get('theme')]) {
@@ -3382,6 +4422,18 @@
       if (tb) tb.click();
     }
     if (qParams.get('poster') === '1') generateSharePoster();
+    if (qParams.get('printpreview') === '1') {
+      renderPrintSheet();
+      document.querySelector('.app').style.display = 'none';
+      const ps = document.getElementById('printSheet');
+      ps.style.display = 'block';
+      ps.style.maxWidth = '794px';
+      ps.style.margin = '24px auto';
+      ps.style.padding = '28px 32px';
+      ps.style.background = '#FFFFFF';
+      ps.style.borderRadius = '12px';
+      ps.style.boxShadow = '0 8px 28px rgba(0,0,0,0.08)';
+    }
   </script>
 
   <script>
